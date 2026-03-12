@@ -1,0 +1,48 @@
+/* MAIN SECTION */
+
+.contact-section{
+    margin-top: 80px; /* To offset for fixed nav */
+}
+
+.contact-content .logo {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-details-inline {
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item-inline {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: rgba(255,255,255,0.8);
+    justify-content: center;
+}
+
+.info-item-inline:last-child {
+    margin-bottom: 0;
+}
+
+.info-item-inline svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #ff9800;
+}
+
+.info-item-inline a {
+    color: #ff9800;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.info-item-inline a:hover {
+    color: #fff;
+}

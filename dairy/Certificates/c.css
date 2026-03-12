@@ -1,0 +1,169 @@
+/* Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero-cert-new {
+    height: 50vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #e63946 100%);
+    display: flex;
+    margin-top: 85px;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+    transform: rotateX(5deg) rotateY(-5deg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+}
+
+.hero-text p {
+    font-size: 1.3rem;
+}
+
+/* Float Animation */
+@keyframes float {
+    0%, 100% { transform: rotateX(5deg) rotateY(-5deg) translateY(0); }
+    50% { transform: rotateX(5deg) rotateY(-5deg) translateY(-10px); }
+}
+
+/* Certificates Section */
+.certificates-grid {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.certificates-grid h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #e63946;
+}
+
+/* Certificates Container */
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* Certificate Cards */
+.grid-card {
+    background: white;
+    width: 250px;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    perspective: 800px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(50px) rotateY(0deg);
+    animation: fadeInUp 1s forwards;
+}
+
+.grid-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+/* 3D Hover Effect */
+.grid-card:hover {
+    transform: translateY(-15px) rotateY(10deg);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.grid-card:hover img {
+    transform: scale(1.05);
+}
+
+.grid-card h3 {
+    font-size: 1.2rem;
+    color: #e63946;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* Fade-in Animation */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateY(0deg);
+    }
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .certificates-grid {
+        padding: 60px 30px;
+    }
+    .grid-container {
+        gap: 20px;
+    }
+}
+@media(max-width: 1280px) {
+    .certificates-grid {
+        padding: 80px 40px;
+    }
+}
+@media(max-width: 600px){
+    .grid-card {
+        width: 100%;
+    }
+}
+
+/* Image Viewer Modal */
+#imageViewerModal .close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    z-index: 2001;
+    transition: transform 0.3s;
+}
+
+#imageViewerModal .close-viewer:hover {
+    transform: scale(1.1);
+}
+
+#fullImageView {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

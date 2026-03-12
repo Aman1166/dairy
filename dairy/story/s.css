@@ -1,0 +1,137 @@
+/* Fonts & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Hero 3D Section */
+.hero-3d {
+    height: 60vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #e63946 100%);
+    margin-top: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+    transform: rotateX(5deg) rotateY(-5deg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+}
+
+.hero-text p {
+    font-size: 1.3rem;
+}
+
+/* Float animation */
+@keyframes float {
+    0%, 100% { transform: rotateX(5deg) rotateY(-5deg) translateY(0); }
+    50% { transform: rotateX(5deg) rotateY(-5deg) translateY(-10px); }
+}
+
+/* Timeline Section */
+.timeline-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.timeline-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #e63946;
+}
+
+/* Timeline Container */
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Timeline Items */
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.timeline-item:hover {
+    transform: translateY(-10px) rotateX(2deg);
+    /* Shadow handled by content/image */
+}
+
+/* Reverse layout */
+.timeline-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.timeline-content {
+    flex: 1 1 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.5s ease;
+}
+
+.timeline-content h3 {
+    color:  #e63946;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.timeline-item:hover .timeline-content {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transform: scale(1.02);
+}
+
+.timeline-content p {
+    font-size: 1rem;
+}
+
+.timeline-image {
+    flex: 1 1 400px;
+    perspective: 800px;
+}
+
+.timeline-image img {
+    width: 90%;
+    border-radius: 18px;
+    transition: transform 0.5s ease;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.timeline-image img:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .timeline-item {
+        flex-direction: column !important;
+    }
+    .timeline-image, .timeline-content {
+        flex: 1 1 100%;
+    }
+}
